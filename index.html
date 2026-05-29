@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafio Arkano</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 600px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+
+        .clicavel {
+            width: 100%;
+            height: 400px;
+            background: rgba(50, 43, 99, 0.8);
+            border: 3px solid #ff0080;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            user-select: none;
+            box-shadow: 0 0 20px rgba(255, 0, 128, 0.5);
+        }
+
+        .clicavel:hover {
+            background: rgba(70, 63, 119, 0.9);
+            box-shadow: 0 0 30px rgba(255, 0, 128, 0.8);
+            transform: scale(1.02);
+        }
+
+        .clicavel:active {
+            transform: scale(0.98);
+        }
+
+        .letras-embaralhadas {
+            font-size: 3em;
+            font-weight: bold;
+            letter-spacing: 15px;
+            margin-bottom: 20px;
+            min-height: 60px;
+            color: #00ff88;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.7);
+        }
+
+        .contador {
+            font-size: 1.2em;
+            color: #66ccff;
+        }
+
+        .pista {
+            font-size: 0.9em;
+            color: #aaa;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        .secao-senha {
+            background: rgba(50, 43, 99, 0.8);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 2px solid #00ff88;
+        }
+
+        .secao-senha h3 {
+            margin-bottom: 15px;
+            color: #00ff88;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            font-size: 1.1em;
+            border: 2px solid #00ff88;
+            border-radius: 8px;
+            background: rgba(20, 20, 50, 0.9);
+            color: #fff;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.7);
+            border-color: #00ff00;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            font-size: 1.1em;
+            background: linear-gradient(135deg, #ff0080, #ff8c00);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        button:hover {
+            box-shadow: 0 0 20px rgba(255, 0, 128, 0.8);
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        #mensagem {
+            margin-top: 15px;
+            font-size: 1.1em;
+            min-height: 30px;
+            font-weight: bold;
+        }
+
+        .sucesso {
+            color: #00ff00;
+            text-shadow: 0 0 10px rgba(0, 255, 0, 0.8);
+        }
+
+        .erro {
+            color: #ff0000;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.8);
+        }
+
+        .revelado {
+            background: rgba(0, 255, 0, 0.1);
+            padding: 10px;
+            border: 2px solid #00ff00;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .instrucoes {
+            background: rgba(0, 100, 255, 0.1);
+            padding: 15px;
+            border-left: 4px solid #0064ff;
+            border-radius: 5px;
+            text-align: left;
+            margin-bottom: 20px;
+            font-size: 0.95em;
+        }
+
+        .instrucoes h4 {
+            color: #66ccff;
+            margin-bottom: 8px;
+        }
+
+        .instrucoes p {
+            color: #ccc;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>⚠️ DESAFIO ARKANO ⚠️</h1>
+
+        <div class="instrucoes">
+            <h4>🎯 Como Jogar:</h4>
+            <p>1️⃣ Clique na área escura para revelar letras embaralhadas<br>
+            2️⃣ Cada clique revela novas letras (descubra o padrão!)<br>
+            3️⃣ Desembaralhe as letras e descubra a palavra secreta<br>
+            4️⃣ Digite a senha correta para vencer!</p>
+        </div>
+
+        <div class="clicavel" onclick="revelarLetra()">
+            <div class="letras-embaralhadas" id="letras">?</div>
+            <div class="contador" id="contador">Cliques: 0</div>
+            <div class="pista">Clique aqui para revelar as letras...</div>
+        </div>
+
+        <div class="revelado" id="revelado" style="display: none;">
+            <strong>Letras Reveladas:</strong> <span id="letrasReveladas"></span>
+        </div>
+
+        <div class="secao-senha">
+            <h3>🔐 Digite a Senha</h3>
+            <input type="text" id="senha" placeholder="Digite a senha..." autocomplete="off">
+            <button onclick="verificarSenha()">VERIFICAR</button>
+            <div id="mensagem"></div>
+        </div>
+    </div>
+
+    <script>
+        const PALAVRA_SECRETA = "ARK";
+        let cliques = 0;
+        let letrasReveladas = [];
+
+        function embaralharPalavra(palavra) {
+            let array = palavra.split('');
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array.join('');
+        }
+
+        function revelarLetra() {
+            cliques++;
+            document.getElementById("contador").textContent = `Cliques: ${cliques}`;
+
+            // Adiciona uma letra à cada clique (máximo 3 para a palavra "ARK")
+            if (letrasReveladas.length < PALAVRA_SECRETA.length) {
+                letrasReveladas.push(PALAVRA_SECRETA[letrasReveladas.length]);
+            }
+
+            // Embaralha e mostra
+            let palavraAtual = letrasReveladas.join('');
+            let embaralhada = embaralharPalavra(palavraAtual);
+            
+            document.getElementById("letras").textContent = embaralhada;
+            document.getElementById("letrasReveladas").textContent = palavraAtual;
+            document.getElementById("revelado").style.display = "block";
+
+            // Efeito visual de clique
+            const elemento = document.querySelector(".clicavel");
+            elemento.style.animation = "pulse 0.3s ease";
+            setTimeout(() => {
+                elemento.style.animation = "";
+            }, 300);
+        }
+
+        function verificarSenha() {
+            const senhaDigitada = document.getElementById("senha").value.toLowerCase().trim();
+            const mensagemDiv = document.getElementById("mensagem");
+
+            if (senhaDigitada === "devil in disguise") {
+                mensagemDiv.innerHTML = "✅ CORRETO! Você descobriu a senha!<br>🎉 PARABÉNS, VOCÊ VENCEU! 🎉";
+                mensagemDiv.className = "sucesso";
+                document.getElementById("senha").disabled = true;
+                document.querySelector("button").disabled = true;
+            } else {
+                mensagemDiv.innerHTML = "❌ Senha incorreta! Tente novamente.";
+                mensagemDiv.className = "erro";
+                document.getElementById("senha").value = "";
+            }
+        }
+
+        // Permite enviar ao pressionar Enter
+        document.getElementById("senha").addEventListener("keypress", function(e) {
+            if (e.key === "Enter") {
+                verificarSenha();
+            }
+        });
+
+        // Adiciona animação de pulse ao CSS dinamicamente
+        const style = document.createElement("style");
+        style.textContent = `
+            @keyframes pulse {
+                0%, 100% { transform: scale(1); }
+                50% { transform: scale(1.05); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+
+</body>
+</html>
